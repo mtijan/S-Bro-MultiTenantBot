@@ -6,7 +6,7 @@
   </picture>
 </p>
 
-# S-BRO — Portofolio & Dokumentasi Proyek
+# S-BRO
 
 **S-BRO** adalah platform berbasis web untuk mengelola beberapa perangkat WhatsApp, mengirim pengumuman massal melalui antrean di server, dan menjalankan balasan otomatis chatbot dari satu dasbor terpadu. Repositori ini memuat situs portofolio sekaligus dokumentasi publik S-BRO yang tersedia dalam bahasa Indonesia dan bahasa Inggris dengan pilihan tema terang, gelap, serta mengikuti sistem.
 
@@ -84,9 +84,3 @@ Setelah operator mengunggah media opsional dan API menyimpan kampanye beserta an
 Setelah berhasil masuk dan melewati pemeriksaan akses, operator memilih perangkat pengirim, mengisi nama kampanye, menyusun pesan, serta menentukan daftar penerima. Apabila ditemukan data yang belum valid, sistem meminta operator memperbaikinya terlebih dahulu sebelum memeriksa status langganan dan memasukkan kampanye ke antrean. Begitu kartu kampanye muncul di dasbor dan diperbarui secara otomatis, operator dapat memilih “Lihat Rincian Pengiriman” untuk memantau riwayat tiap penerima pada panel samping sekaligus tetap leluasa membuat kampanye baru selama pengiriman berlangsung.
 
 ![Diagram alur kerja operator saat mengirim pesan massal S-BRO](src/assets/diagrams/id-4.svg)
-
-## Batas Edisi Publik
-
-- Contoh toko dan percakapan pada simulator bersifat fiktif dan hanya berjalan secara lokal tanpa terhubung ke layanan WhatsApp.
-- Pengoperasian 24 jam sehari merupakan tujuan rancangan yang bergantung pada ketersediaan server, jaringan, dan koneksi WhatsApp, bukan jaminan waktu aktif tanpa gangguan.
-- Rencana evaluasi dan kriteria penerimaan merupakan rumusan target pengujian; edisi portofolio ini tidak menampilkan data pelanggan nyata, informasi internal, maupun klaim capaian bisnis aktual.
