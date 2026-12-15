@@ -57,22 +57,6 @@ Dari pengalaman tersebut muncul satu tujuan utama: ketika jam kerja berakhir, op
 - **Administrator** — Mengelola akun pengguna, mengatur hak akses, menetapkan kuota perangkat, dan memantau operasional seluruh akun.
 - **Pelanggan** — Menerima informasi yang telah disetujui, mengajukan pertanyaan ke nomor usaha, dan bebas berhenti berlangganan kapan saja.
 
-## Isi Portofolio dan Dokumentasi
-
-Situs portofolio ini dirancang agar pembaca dapat memahami masalah bisnis, cara kerja produk, hingga rancangan sistem S-BRO secara runtut:
-
-- **Cerita Proyek** — Kisah lengkap latar belakang usaha keluarga dan alasan perancangan S-BRO.
-- **Simulator Chatbot** — Peragaan interaktif di peramban untuk mencoba cara chatbot menjawab pertanyaan tentang jam buka dan lokasi toko tanpa memerlukan akun WhatsApp dan tanpa mengirim pesan sungguhan.
-- **Demo Langsung** — Tautan menuju lingkungan pengujian [stagingwabot.web.id](https://stagingwabot.web.id/) bagi pengunjung yang ingin melihat antarmuka aplikasi S-BRO secara langsung menggunakan data contoh.
-- **Studi Kasus** — Uraian naratif perjalanan pesan dari antrean hingga laporan pengiriman, termasuk penanganan gangguan koneksi dan batasan hak akses akun.
-- **Dokumentasi Proyek (Disusun Berdasarkan Dokumentasi WA-Bot)**:
-  - **Dokumen Kebutuhan Bisnis (BRD)** — Merumuskan tujuh kebutuhan bisnis (`BR-01` hingga `BR-07`) beserta rencana evaluasinya ([Bahasa Indonesia](src/documents/BRD-id.md) · [English](src/documents/BRD-en.md)).
-  - **Dokumen Kebutuhan Produk (PRD)** — Menguraikan alur kerja pengguna, tujuh kelompok fitur (`PR-01` hingga `PR-07`), dan 21 kriteria penerimaan ([Bahasa Indonesia](src/documents/PRD-id.md) · [English](src/documents/PRD-en.md)).
-  - **Spesifikasi Kebutuhan Perangkat Lunak (SRS)** — Menyajikan empat kebutuhan fungsional utama (`FR-03`, `FR-19`, `FR-12`, dan `FR-25`) lengkap dengan rujukan dan contoh pengujiannya.
-  - **Diagram Sistem** — Empat diagram alur edisi publik yang ditampilkan beserta penjelasannya di bawah ini.
-
-Dokumen **BRD** dan **PRD** dapat dibaca langsung pada situs portofolio, diunduh sebagai berkas Markdown, maupun dicetak dalam format PDF A4.
-
 ## Diagram Sistem
 
 Keempat diagram berikut diadaptasi dari dokumen desain sistem WA-Bot dengan penyederhanaan label agar aman ditampilkan secara publik. Dua diagram pertama memetakan peran pengguna beserta pembagian komponen sistem, sedangkan dua diagram berikutnya menguraikan urutan pengiriman di sisi server dan alur kerja operator di dasbor.
