@@ -1,1 +1,36 @@
-<svg preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 375 554" width="375" height="554"><defs><linearGradient id="wave" x2="1" y2="0"><stop offset="0" stop-color="#D52455" stop-opacity="0.14"/><stop offset="0.5" stop-color="#8B47C6" stop-opacity="0.08"/><stop offset="1" stop-color="#0FAFA5" stop-opacity="0.16"/></linearGradient><linearGradient id="fade" x2="0" y2="1"><stop offset="0" stop-color="#100914" stop-opacity="0"/><stop offset="0.5" stop-color="#100914" stop-opacity="0"/><stop offset="1" stop-color="#100914" stop-opacity="1"/></linearGradient></defs><rect width="375" height="554" fill="#100914"/><path d="M0 12 Q190 102 375 15 V554 H0Z" fill="url(#wave)"/><rect width="375" height="554" fill="url(#fade)"/></svg>
+<svg preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 375 554" width="375" height="554">
+  <style>
+    .wave-a { animation: flow-a 12s linear infinite; }
+    .wave-b { animation: flow-b 18s linear infinite; }
+    @keyframes flow-a {
+      from { transform: translateX(0); }
+      to { transform: translateX(-375px); }
+    }
+    @keyframes flow-b {
+      from { transform: translateX(-375px); }
+      to { transform: translateX(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .wave-a, .wave-b { animation: none; }
+    }
+  </style>
+  <defs>
+    <linearGradient id="wave" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#D52455" stop-opacity="0.18"/>
+      <stop offset="0.5" stop-color="#8B47C6" stop-opacity="0.11"/>
+      <stop offset="1" stop-color="#0FAFA5" stop-opacity="0.20"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#100914" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#100914" stop-opacity="0"/>
+      <stop offset="1" stop-color="#100914" stop-opacity="1"/>
+    </linearGradient>
+    <mask id="waves">
+      <path class="wave-b" fill="#FFFFFF" fill-opacity="0.5" d="M0 86 C68 86 119.5 24 187.5 24 C255.5 24 307 86 375 86 C443 86 494.5 24 562.5 24 C630.5 24 682 86 750 86 V554 H0Z"/>
+      <path class="wave-a" fill="#FFFFFF" fill-opacity="0.82" d="M0 14 C68 14 119.5 96 187.5 96 C255.5 96 307 14 375 14 C443 14 494.5 96 562.5 96 C630.5 96 682 14 750 14 V554 H0Z"/>
+    </mask>
+  </defs>
+  <rect width="375" height="554" fill="#100914"/>
+  <rect width="375" height="554" fill="url(#wave)" mask="url(#waves)"/>
+  <rect width="375" height="554" fill="url(#fade)"/>
+</svg>

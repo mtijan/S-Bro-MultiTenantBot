@@ -45,8 +45,8 @@ function Architecture({ t, dark }) {
   const technologies = [
     ['Frontend', 'React + Vite', t.techRoles.frontend],
     ['Backend', 'Node.js + Express', t.techRoles.backend],
-    [t.storage, 'SQLite (WAL)', t.techRoles.storage],
-    [t.messaging, 'Baileys (WebSocket)', t.techRoles.messaging],
+    [t.storage, 'SQLite', t.techRoles.storage],
+    [t.messaging, 'Baileys', t.techRoles.messaging],
   ]
   return (
     <>
