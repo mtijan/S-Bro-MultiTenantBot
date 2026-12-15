@@ -1,0 +1,176 @@
+.project-intro {
+  display: grid;
+  grid-template-columns: 43fr 52fr;
+  gap: 8%;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+  padding-block: clamp(2rem, 3vw, 3rem) clamp(2.5rem, 5vw, 4.5rem);
+}
+.project-intro h2, .project-story h2 { font-size: clamp(1.8rem, 3vw, 2.6rem); }
+.project-intro h3 { margin: 0 0 .65rem; font-size: 1.35rem; letter-spacing: -.035em; }
+.portfolio .project-intro p, .project-story > p:not(.byline), .project-story section p, .reader-body p {
+  color: var(--body);
+  font-size: 1.125rem;
+  line-height: 1.72;
+  margin-block: 1.15rem;
+  text-wrap: pretty;
+}
+.doc-list a {
+  display: grid;
+  grid-template-columns: 3.5rem 1fr auto;
+  color: var(--text);
+  font-size: 1.075rem;
+  padding-block: 1.1rem;
+  border-top: 1px solid var(--line);
+}
+.doc-list a:last-child { border-bottom: 1px solid var(--line); }
+.doc-list a > svg { color: var(--link); }
+.doc-list span { color: var(--brand); display: flex; align-items: center; font-weight: 750; }
+.doc-list a:hover { color: var(--link); }
+.study-docs { margin-top: 1.5rem; }
+.project-story, .reader { margin-inline: auto; padding-block: 3rem 5rem; }
+.project-story { max-width: 46rem; }
+.project-story section { margin-top: 3.5rem; }
+.project-story h1, .reader h1 {
+  font-size: clamp(2.125rem, 4.4vw, 3.75rem);
+  margin-block: 1rem;
+  text-wrap: balance;
+}
+.reader { max-width: 68rem; }
+.reader .byline { margin-top: 2rem; }
+.reader .intro { max-width: 65ch; }
+.reader-body {
+  display: grid;
+  grid-template-columns: minmax(0, 26fr) minmax(0, 68fr);
+  gap: 6%;
+  margin-top: 2.5rem;
+  align-items: start;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+.reader aside { display: grid; gap: .5rem; }
+.reader aside strong { margin-bottom: .5rem; }
+.reader aside a {
+  display: grid;
+  grid-template-columns: 3.65rem 1fr;
+  align-items: baseline;
+  font-size: .975rem;
+  color: var(--body);
+  padding-block: .5rem;
+}
+.reader aside span, .reader h2 a { font-size: 1rem; font-weight: 700; color: var(--brand); }
+@media (min-height: 38rem) {
+  @container (min-width: 65rem) {
+    .reader aside { position: sticky; top: 2rem; }
+  }
+}
+.reader-body .doc-example {
+  border-left: .2rem solid var(--brand);
+  margin-top: 0;
+  padding: .85rem 1.25rem;
+  background: var(--soft);
+  font-size: 1rem;
+}
+.reader section { padding-block: 1.5rem; border-bottom: 1px solid var(--line); }
+.reader h2 { font-size: clamp(1.5rem, 2.3vw, 2rem); display: flex; align-items: center; gap: .3rem 1rem; flex-wrap: wrap; }
+.reader h3 { font-size: 1.125rem; margin: 1.3rem 0 0; }
+.reader h3 + p { margin-top: .3rem; }
+.reader .trace-links { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem 1.25rem; }
+.doc-diagram + .diagram-zoom + .trace-links { margin-top: 1rem; }
+.trace-links span { font-size: .9375rem; color: var(--muted); }
+.trace-links a { gap: .35rem; }
+.reader .reader-next { margin-top: 2rem; font-size: 1.125rem; }
+.reader .source-ref { color: var(--muted); margin-top: .625rem; font-weight: 500; }
+.doc-diagram button {
+  border-radius: .9rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  width: 100%;
+  flex-direction: column;
+  gap: 0;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+.doc-diagram img {
+  width: 100%;
+  max-height: 39rem;
+  object-fit: contain;
+  background: #fff;
+  padding: .8rem;
+}
+.doc-diagram span {
+  display: inline-flex;
+  gap: .6rem;
+  padding: .85rem;
+  align-items: center;
+  font-size: .95rem;
+}
+.doc-diagram button:hover { color: var(--brand); border-color: var(--brand); }
+html:has(.diagram-zoom[open]) { overflow: hidden; }
+.diagram-zoom {
+  color: var(--text);
+  background: var(--page);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  padding: 0;
+  width: 96vw;
+  max-width: 96vw;
+  height: 94dvh;
+  max-height: 94dvh;
+  overscroll-behavior: contain;
+}
+.diagram-zoom[open] { display: flex; flex-direction: column; }
+.diagram-zoom::backdrop { background: rgb(10 5 22 / 75%); }
+.diagram-zoom form, .zoom-tools {
+  display: flex;
+  justify-content: space-between;
+  gap: .5rem;
+  align-items: center;
+  padding: .45rem 1rem;
+  border-bottom: 1px solid var(--line);
+}
+.diagram-zoom form { font-size: 1.125rem; }
+.diagram-zoom button { min-width: 2.8rem; border-radius: .5rem; }
+.diagram-zoom button:hover { background: var(--soft); }
+.diagram-zoom button:disabled { opacity: .55; cursor: default; }
+.diagram-zoom .zoom-tools { justify-content: center; flex-wrap: wrap; }
+.zoom-tools output { min-width: 3.75rem; text-align: center; font-variant-numeric: tabular-nums; }
+.zoom-tools .fit { padding-inline: .5rem; }
+.diagram-scroll { min-height: 5rem; flex: 1; overflow: auto; overscroll-behavior: contain; background: white; }
+.diagram-scroll img { max-width: none; margin-inline: auto; }
+.portfolio .diagram-scroll:focus-visible { outline: 3px solid #5b30cd; outline-offset: -3px; }
+@container (max-width: 82rem) {
+  .portfolio nav { gap: 1.1rem; }
+  .portfolio header a { font-size: 1rem; }
+  .portfolio .preferences a { margin-left: 0; }
+}
+@container (max-width: 74rem) {
+  .portfolio .preferences a { display: none; }
+}
+@container (max-width: 64rem) {
+  .portfolio nav { order: 2; width: 100%; justify-content: center; gap: .25rem 1.5rem; }
+  .reader-body { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .reader { max-width: 46rem; }
+  .reader aside { gap: 0; }
+  .reader aside strong { margin-bottom: .25rem; }
+}
+@container (max-width: 56rem) {
+  .project-intro { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+  .project-story, .reader { padding-block: 2rem 3rem; }
+}
+@container (max-width: 42rem) {
+  .zoom-tools { padding-inline: .25rem; gap: .125rem; }
+  .doc-diagram img { padding: .25rem; }
+  .reader .trace-links { gap: .15rem .9rem; }
+  .trace-links span { width: 100%; }
+  .portfolio .project-intro p, .project-story > p:not(.byline), .project-story section p, .reader-body p { font-size: 1rem; }
+  .doc-list a { grid-template-columns: 2.7rem 1fr auto; font-size: 1rem; }
+  .reader h2 { display: block; }
+  .reader h2 a { display: flex; width: fit-content; }
+}
+@container (max-width: 21rem) {
+  .doc-list a, .reader aside a { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
+  .doc-list a > svg { display: none; }
+  .diagram-zoom form { font-size: 1rem; }
+}
