@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 488" width="440" height="488">
+  <defs>
+    <filter id="bloom" x="-50%" y="-70%" width="200%" height="240%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <filter id="glow" x="-40%" y="-60%" width="180%" height="220%">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+    <radialGradient id="ruby" cx=".5" cy=".34" r=".68">
+      <stop stop-color="#34001b"/>
+      <stop offset=".54" stop-color="#62001f"/>
+      <stop offset=".84" stop-color="#a50034"/>
+      <stop offset="1" stop-color="#fc0c4c"/>
+    </radialGradient>
+    <linearGradient id="plum" x1="0" y1=".45" x2="1" y2=".55">
+      <stop stop-color="#640331"/>
+      <stop offset=".38" stop-color="#350824"/>
+      <stop offset=".7" stop-color="#3b1039"/>
+      <stop offset="1" stop-color="#6e3178"/>
+    </linearGradient>
+    <radialGradient id="aqua" cx=".47" cy=".3" r=".74">
+      <stop stop-color="#07202a"/>
+      <stop offset=".56" stop-color="#07383f"/>
+      <stop offset=".9" stop-color="#00615f"/>
+      <stop offset="1" stop-color="#009e90"/>
+    </radialGradient>
+    <linearGradient id="glass" x2="1" y2="0">
+      <stop stop-color="white" stop-opacity=".62"/>
+      <stop offset=".025" stop-color="#08000c" stop-opacity=".28"/>
+      <stop offset=".14" stop-color="#0a0015" stop-opacity=".68"/>
+      <stop offset=".33" stop-color="#150015" stop-opacity=".64"/>
+      <stop offset=".46" stop-color="#050010" stop-opacity=".21"/>
+      <stop offset=".5" stop-color="white" stop-opacity=".52"/>
+      <stop offset=".54" stop-color="#050010" stop-opacity=".18"/>
+      <stop offset=".7" stop-color="#0a000d" stop-opacity=".62"/>
+      <stop offset=".96" stop-color="#09000b" stop-opacity=".45"/>
+      <stop offset="1" stop-color="white" stop-opacity=".62"/>
+    </linearGradient>
+    <linearGradient id="trace" x2="1" y2="0">
+      <stop stop-color="#ff245b"/>
+      <stop offset=".53" stop-color="#ff4793"/>
+      <stop offset="1" stop-color="#e9a2ff"/>
+    </linearGradient>
+    <linearGradient id="shine" x1=".06" y1=".2" x2=".94" y2=".8">
+      <stop stop-color="white" stop-opacity=".32"/>
+      <stop offset=".14" stop-color="white" stop-opacity="0"/>
+      <stop offset=".46" stop-color="white" stop-opacity="0"/>
+      <stop offset=".59" stop-color="white" stop-opacity=".045"/>
+      <stop offset=".61" stop-color="white" stop-opacity="0"/>
+      <stop offset=".86" stop-color="white" stop-opacity="0"/>
+      <stop offset="1" stop-color="white" stop-opacity=".24"/>
+    </linearGradient>
+    <linearGradient id="ribbon" x1="0" y1=".58" x2="1" y2=".42">
+      <stop stop-color="#d4003e"/>
+      <stop offset=".3" stop-color="#ed0643"/>
+      <stop offset=".54" stop-color="#ff4673"/>
+      <stop offset=".84" stop-color="#d20038"/>
+      <stop offset="1" stop-color="#ac002e"/>
+    </linearGradient>
+    <linearGradient id="fold" x1="0" y1=".6" x2="1" y2=".4">
+      <stop stop-color="#de083d"/>
+      <stop offset=".48" stop-color="#65001c"/>
+      <stop offset="1" stop-color="#cc003b"/>
+    </linearGradient>
+
+    <!-- Local coordinates are centred on the top of each plane. -->
+    <path id="face" d="M-179 -5 -9 -91 Q0 -95 9 -91 L179 -5 Q189 0 179 5 L9 91 Q0 95 -9 91 L-179 5 Q-189 0 -179 -5Z"/>
+    <path id="lip" d="M-184 0 Q-184 2.5 -179 5 L-9 91 Q0 95 9 91 L179 5 Q184 2.5 184 0 V18 Q184 20.5 179 23 L9 109 Q0 113 -9 109 L-179 23 Q-184 20.5 -184 18Z"/>
+    <path id="front" fill="none" d="M-184 0 Q-184 2.5 -179 5 L-9 91 Q0 95 9 91 L179 5 Q184 2.5 184 0"/>
+    <g id="edge">
+      <use href="#lip" fill="currentColor" opacity=".82"/>
+      <use href="#lip" fill="url(#glass)" stroke="currentColor"/>
+      <use href="#front" y="18" stroke="currentColor" stroke-width="2.5" filter="url(#glow)"/>
+      <use href="#front" y="18" stroke="white" stroke-opacity=".48" stroke-width=".9"/>
+      <path d="M-184 0V18 M0 93V111 M184 0V18" stroke="white" stroke-opacity=".72" stroke-width="1.6"/>
+    </g>
+    <g id="rim" fill="none">
+      <use href="#face" fill="url(#shine)" stroke="currentColor" stroke-width="7" filter="url(#glow)" opacity=".8"/>
+      <use href="#face" stroke="currentColor" stroke-width="2.7"/>
+      <use href="#face" stroke="white" stroke-opacity=".7" stroke-width=".95"/>
+      <use href="#face" transform="scale(.936)" stroke="currentColor" opacity=".38" stroke-width=".8"/>
+      <use href="#front" stroke="currentColor" stroke-width="11" filter="url(#bloom)" opacity=".85"/>
+      <use href="#front" stroke="white" stroke-opacity=".7" stroke-width="1.25"/>
+    </g>
+    <g id="flare">
+      <circle r="9" fill="currentColor" opacity=".72" filter="url(#glow)"/>
+      <circle r="3.4" fill="#fff"/>
+      <path d="M-16 0H16 M0 -12V12" stroke="#fff" opacity=".6" stroke-width=".8"/>
+    </g>
+    <g id="pins" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M-115 -68V14 M-23 -22V61 M0 -11V76 M98 -60V11"/>
+      <g fill="white" stroke="none">
+        <circle cx="-115" cy="14" r="2.6"/>
+        <circle cx="-23" cy="61" r="2.4"/>
+        <circle cy="76" r="2.6"/>
+        <circle cx="98" cy="11" r="2.6"/>
+      </g>
+    </g>
+    <g id="links">
+      <use href="#pins" filter="url(#glow)"/>
+      <use href="#pins"/>
+      <use href="#flare" x="-115" y="-66"/>
+      <use href="#flare" x="-23" y="-20"/>
+      <use href="#flare" y="-9"/>
+      <use href="#flare" x="98" y="-58"/>
+    </g>
+    <g id="board" fill="none" stroke-linejoin="round">
+      <path d="M-156 10 -118 -9H-93L-62 -25V-49
+        M-130 26 -100 11H-77L-50 -3V-35
+        M-107 38 -78 23H-61L-30 7V-6
+        M-77 53 -56 42V29L-17 9
+        M-53 65 -36 56V43L18 16V-11
+        M-28 78 -11 69V49L49 19V-26
+        M3 86 19 78V62L64 39V25L82 16V-10
+        M145 19 119 6V-5L87 -21"/>
+      <circle cx="-77" cy="11" r="3"/>
+      <circle cx="-61" cy="23" r="2.6"/>
+      <circle cx="64" cy="39" r="3"/>
+    </g>
+    <g id="circuits" fill="none">
+      <path d="M-164 10 -133 -6H-109L-68 -27V-45
+        M-142 20 -121 10 -102 20 -81 10V-2L-47 -19
+        M-109 38 -86 26 -67 36 -49 27V10L-18 -5
+        M-83 51 -22 20V6
+        M-55 65 -33 54V40L0 23V6
+        M-26 79 11 60V44L33 33V8
+        M11 84 53 63V40L15 21
+        M83 51 65 42V25L48 16V-13
+        M111 37 77 20V-7L50 -21
+        M142 20 112 5H95L90 2V-26"/>
+      <circle cx="-102" cy="20" r="3.1"/>
+      <circle cx="-67" cy="36" r="3.1"/>
+      <circle cx="112" cy="5" r="3.1"/>
+    </g>
+    <g id="callout" fill="white">
+      <path d="M0 0 47 -36H78" stroke="white" stroke-width="1.6" fill="none"/>
+      <circle r="3.7"/>
+    </g>
+  </defs>
+
+  <g transform="translate(212 356)" color="#00eedd">
+    <use href="#lip" fill="currentColor" opacity=".55" filter="url(#bloom)"/>
+    <use href="#face" fill="url(#aqua)"/>
+    <use href="#circuits" stroke="#00ffed" stroke-width="2" opacity=".65" filter="url(#glow)"/>
+    <use href="#circuits" stroke="#8dfff5" stroke-width="1.05" opacity=".84"/>
+    <use href="#edge"/>
+    <use href="#rim"/>
+    <use href="#links" color="#71fff6"/>
+  </g>
+  <g transform="translate(212 235)" color="#ff4b99">
+    <use href="#lip" fill="url(#trace)" opacity=".42" filter="url(#bloom)"/>
+    <use href="#face" fill="url(#plum)" opacity=".9"/>
+    <use href="#board" stroke="url(#trace)" stroke-width="2" opacity=".65" filter="url(#glow)"/>
+    <use href="#board" stroke="#ffb4df" stroke-width="1" opacity=".78"/>
+    <use href="#edge" color="#c53887"/>
+    <use href="#lip" fill="url(#trace)" opacity=".22"/>
+    <use href="#face" fill="url(#shine)" stroke="url(#trace)" stroke-width="5" filter="url(#glow)"/>
+    <use href="#face" fill="none" stroke="url(#trace)" stroke-width="2.5"/>
+    <use href="#front" stroke="white" stroke-opacity=".69"/>
+    <use href="#links" color="#ff5086"/>
+  </g>
+  <g transform="translate(212 114)" color="#ff004c">
+    <use href="#lip" fill="#ff003c" opacity=".7" filter="url(#bloom)"/>
+    <use href="#face" fill="url(#ruby)"/>
+    <use href="#edge"/>
+    <use href="#rim"/>
+    <use href="#flare" y="93"/>
+    <g transform="translate(-78 -72) scale(2.44 2.25)">
+      <path fill="url(#fold)" d="M8.5 36.4 30.4 24.3 55.5 27.6 33.6 39.7Z"/>
+      <path fill="url(#ribbon)" d="M8.5 21.8 36.4 6.5 52.5 13.1 8.5 36.4Z"/>
+      <path transform="rotate(180 32 32)" fill="url(#ribbon)" d="M8.5 21.8 36.4 6.5 52.5 13.1 8.5 36.4Z"/>
+    </g>
+  </g>
+  <use href="#callout" x="362" y="116"/>
+  <use href="#callout" x="362" y="237"/>
+  <use href="#callout" x="362" y="358"/>
+</svg>

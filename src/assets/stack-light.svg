@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 488" width="440" height="488">
+  <defs>
+    <filter id="bloom" x="-50%" y="-70%" width="200%" height="240%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <filter id="glow" x="-40%" y="-60%" width="180%" height="220%">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+    <radialGradient id="violet" cx=".48" cy=".28" r=".74">
+      <stop stop-color="#efe7ff"/>
+      <stop offset=".58" stop-color="#ceafff"/>
+      <stop offset=".9" stop-color="#b085ff"/>
+      <stop offset="1" stop-color="#9462ff"/>
+    </radialGradient>
+    <linearGradient id="api" x2="1" y2="0">
+      <stop stop-color="#27d891"/>
+      <stop offset=".25" stop-color="#57e6ae"/>
+      <stop offset=".46" stop-color="#83d8db"/>
+      <stop offset=".65" stop-color="#a7a3fb"/>
+      <stop offset="1" stop-color="#9750f6"/>
+    </linearGradient>
+    <linearGradient id="api-edge" x2="1" y2="0">
+      <stop stop-color="#00b769"/>
+      <stop offset=".24" stop-color="#0ade87"/>
+      <stop offset=".45" stop-color="#36cdc7"/>
+      <stop offset=".67" stop-color="#8072ff"/>
+      <stop offset="1" stop-color="#8624ff"/>
+    </linearGradient>
+    <radialGradient id="aqua" cx=".45" cy=".24" r=".8">
+      <stop stop-color="#098e98"/>
+      <stop offset=".56" stop-color="#28cbbf"/>
+      <stop offset=".86" stop-color="#50e6d5"/>
+      <stop offset="1" stop-color="#1ed2c2"/>
+    </radialGradient>
+    <linearGradient id="glass" x2="1" y2="0">
+      <stop stop-color="white" stop-opacity=".8"/>
+      <stop offset=".04" stop-color="white" stop-opacity=".12"/>
+      <stop offset=".19" stop-color="#201159" stop-opacity=".23"/>
+      <stop offset=".39" stop-color="#150038" stop-opacity=".12"/>
+      <stop offset=".47" stop-color="white" stop-opacity=".12"/>
+      <stop offset=".5" stop-color="white" stop-opacity=".78"/>
+      <stop offset=".54" stop-color="white" stop-opacity=".1"/>
+      <stop offset=".69" stop-color="#11163e" stop-opacity=".18"/>
+      <stop offset=".95" stop-color="#2c1959" stop-opacity=".12"/>
+      <stop offset="1" stop-color="white" stop-opacity=".8"/>
+    </linearGradient>
+    <linearGradient id="shine" x1=".06" y1=".2" x2=".94" y2=".8">
+      <stop stop-color="white" stop-opacity=".7"/>
+      <stop offset=".14" stop-color="white" stop-opacity="0"/>
+      <stop offset=".44" stop-color="white" stop-opacity="0"/>
+      <stop offset=".58" stop-color="white" stop-opacity=".23"/>
+      <stop offset=".6" stop-color="white" stop-opacity="0"/>
+      <stop offset=".86" stop-color="white" stop-opacity="0"/>
+      <stop offset="1" stop-color="white" stop-opacity=".42"/>
+    </linearGradient>
+    <linearGradient id="ungu-light-top" x1="0%" y1="57%" x2="100%" y2="43%"><stop offset="0" stop-color="#7748E4"/><stop offset="0.23" stop-color="#7748E4"/><stop offset="0.46" stop-color="#A783FF"/><stop offset="0.72" stop-color="#7748E4"/><stop offset="1" stop-color="#4B2EAC"/></linearGradient>
+    <linearGradient id="ungu-light-fold" x1="0%" y1="50%" x2="100%" y2="50%"><stop offset="0" stop-color="#6C44D9"/><stop offset="0.46" stop-color="#36187A"/><stop offset="0.82" stop-color="#5029A4"/><stop offset="1" stop-color="#6C44D9"/></linearGradient>
+    <linearGradient id="ungu-light-bottom" x1="0%" y1="62%" x2="100%" y2="38%"><stop offset="0" stop-color="#7748E4"/><stop offset="0.32" stop-color="#A783FF"/><stop offset="0.6" stop-color="#7748E4"/><stop offset="0.86" stop-color="#4B2EAC"/><stop offset="1" stop-color="#7748E4"/></linearGradient>
+    <!-- Local coordinates are centred on the top of each plane. -->
+    <path id="face" d="M-179 -5 -9 -91 Q0 -95 9 -91 L179 -5 Q189 0 179 5 L9 91 Q0 95 -9 91 L-179 5 Q-189 0 -179 -5Z"/>
+    <path id="lip" d="M-184 0 Q-184 2.5 -179 5 L-9 91 Q0 95 9 91 L179 5 Q184 2.5 184 0 V18 Q184 20.5 179 23 L9 109 Q0 113 -9 109 L-179 23 Q-184 20.5 -184 18Z"/>
+    <path id="front" fill="none" d="M-184 0 Q-184 2.5 -179 5 L-9 91 Q0 95 9 91 L179 5 Q184 2.5 184 0"/>
+    <g id="edge">
+      <use href="#lip" fill="currentColor" opacity=".82"/>
+      <use href="#lip" fill="url(#glass)" stroke="currentColor"/>
+      <use href="#front" y="18" stroke="currentColor" stroke-width="2.5" filter="url(#glow)"/>
+      <use href="#front" y="18" stroke="white" stroke-opacity=".48" stroke-width=".9"/>
+      <path d="M-184 0V18 M0 93V111 M184 0V18" stroke="white" stroke-opacity=".72" stroke-width="1.6"/>
+    </g>
+    <g id="rim" fill="none">
+      <use href="#face" fill="url(#shine)" stroke="currentColor" stroke-width="7" filter="url(#glow)" opacity=".8"/>
+      <use href="#face" stroke="currentColor" stroke-width="2.7"/>
+      <use href="#face" stroke="white" stroke-opacity=".7" stroke-width=".95"/>
+      <use href="#face" transform="scale(.936)" stroke="white" opacity=".72" stroke-width=".8"/>
+      <use href="#front" stroke="currentColor" stroke-width="11" filter="url(#bloom)" opacity=".85"/>
+      <use href="#front" stroke="white" stroke-opacity=".7" stroke-width="1.25"/>
+    </g>
+    <g id="flare">
+      <circle r="9" fill="currentColor" opacity=".72" filter="url(#glow)"/>
+      <circle r="3.4" fill="#fff"/>
+      <path d="M-16 0H16 M0 -12V12" stroke="#fff" opacity=".6" stroke-width=".8"/>
+    </g>
+    <g id="pins" fill="none" stroke="currentColor" stroke-width="2.4">
+      <path d="M-115 -68V14 M-23 -22V61 M0 -11V76 M98 -60V11"/>
+      <g fill="white" stroke="none">
+        <circle cx="-115" cy="14" r="2.6"/>
+        <circle cx="-23" cy="61" r="2.4"/>
+        <circle cy="76" r="2.6"/>
+        <circle cx="98" cy="11" r="2.6"/>
+      </g>
+    </g>
+    <g id="links">
+      <use href="#pins" filter="url(#glow)"/>
+      <use href="#pins"/>
+      <use href="#pins" color="#fff" opacity=".74"/>
+      <use href="#flare" x="-115" y="-66"/>
+      <use href="#flare" x="-23" y="-20"/>
+      <use href="#flare" y="-9"/>
+      <use href="#flare" x="98" y="-58"/>
+    </g>
+    <g id="board" fill="none" stroke-linejoin="round">
+      <path d="M-156 10 -118 -9H-93L-62 -25V-49
+        M-130 26 -100 11H-77L-50 -3V-35
+        M-107 38 -78 23H-61L-30 7V-6
+        M-77 53 -56 42V29L-17 9
+        M-53 65 -36 56V43L18 16V-11
+        M-28 78 -11 69V49L49 19V-26
+        M3 86 19 78V62L64 39V25L82 16V-10
+        M145 19 119 6V-5L87 -21"/>
+      <circle cx="-77" cy="11" r="3"/>
+      <circle cx="-61" cy="23" r="2.6"/>
+      <circle cx="64" cy="39" r="3"/>
+    </g>
+    <g id="circuits" fill="none">
+      <path d="M-164 10 -133 -6H-109L-68 -27V-45
+        M-142 20 -121 10 -102 20 -81 10V-2L-47 -19
+        M-109 38 -86 26 -67 36 -49 27V10L-18 -5
+        M-83 51 -22 20V6
+        M-55 65 -33 54V40L0 23V6
+        M-26 79 11 60V44L33 33V8
+        M11 84 53 63V40L15 21
+        M83 51 65 42V25L48 16V-13
+        M111 37 77 20V-7L50 -21
+        M142 20 112 5H95L90 2V-26"/>
+      <circle cx="-102" cy="20" r="3.1"/>
+      <circle cx="-67" cy="36" r="3.1"/>
+      <circle cx="112" cy="5" r="3.1"/>
+    </g>
+    <g id="callout">
+      <path d="M0 0 47 -36H78" stroke="#241738" stroke-width="1.6" fill="none"/>
+      <circle r="3.8" fill="#241738" stroke="white" stroke-width="1.35"/>
+    </g>
+  </defs>
+
+  <g transform="translate(212 356)" color="#00ccb8">
+    <use href="#lip" fill="currentColor" y="6" opacity=".72" filter="url(#bloom)"/>
+    <use href="#face" fill="url(#aqua)"/>
+    <use href="#circuits" stroke="#008474" stroke-width="3" opacity=".58" filter="url(#glow)"/>
+    <use href="#circuits" stroke="white" stroke-width="1.3"/>
+    <use href="#edge"/>
+    <use href="#rim"/>
+    <use href="#links" color="#00bfa8"/>
+  </g>
+  <g transform="translate(212 235)">
+    <use href="#lip" fill="url(#api-edge)" y="4" opacity=".82" filter="url(#bloom)"/>
+    <use href="#face" fill="url(#api)" opacity=".93"/>
+    <use href="#board" stroke="#30308c" stroke-width="3.4" opacity=".46" filter="url(#glow)"/>
+    <use href="#board" stroke="white" stroke-width="1.35"/>
+    <use href="#lip" fill="url(#api-edge)"/>
+    <use href="#lip" fill="url(#glass)" stroke="url(#api-edge)"/>
+    <use href="#front" y="18" stroke="url(#api-edge)" stroke-width="3" filter="url(#glow)"/>
+    <use href="#front" y="18" stroke="white" stroke-opacity=".68"/>
+    <path d="M-184 0V18 M0 93V111 M184 0V18" stroke="white" stroke-width="1.6"/>
+    <use href="#face" fill="url(#shine)" stroke="url(#api-edge)" stroke-width="7" filter="url(#glow)"/>
+    <use href="#face" fill="none" stroke="url(#api-edge)" stroke-width="2.8"/>
+    <use href="#face" fill="none" stroke="white" stroke-width="1"/>
+    <use href="#front" stroke="white" stroke-width="1.35"/>
+    <use href="#links" color="#8943ff"/>
+  </g>
+  <g transform="translate(212 114)" color="#8c42ff">
+    <use href="#lip" fill="currentColor" y="5" opacity=".72" filter="url(#bloom)"/>
+    <use href="#face" fill="url(#violet)"/>
+    <use href="#edge"/>
+    <use href="#rim"/>
+    <use href="#flare" y="93"/>
+    <g transform="translate(-78 -72) scale(2.44 2.25)">
+      <path fill="url(#ungu-light-fold)" d="M8.5 36.4 30.4 24.3 55.5 27.6 33.6 39.7Z"/>
+      <path fill="url(#ungu-light-top)" d="M8.5 21.8 36.4 6.5 52.5 13.1 8.5 36.4Z"/>
+      <path transform="rotate(180 32 32)" fill="url(#ungu-light-bottom)" d="M8.5 21.8 36.4 6.5 52.5 13.1 8.5 36.4Z"/>
+    </g>
+  </g>
+  <use href="#callout" x="362" y="116"/>
+  <use href="#callout" x="362" y="237"/>
+  <use href="#callout" x="362" y="358"/>
+</svg>
