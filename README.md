@@ -1,54 +1,77 @@
-# S-BRO Portfolio
+# S-BRO — Portofolio & Dokumentasi Proyek
 
-Situs portofolio statis dengan demo percakapan sintetis, ilustrasi arsitektur, dan studi kasus. Tersedia dalam bahasa Indonesia dan Inggris dengan tema terang, gelap dan sistem. Tombol **Try the demo / Coba demo** membuka [situs staging](https://stagingwabot.web.id/) di tab baru. **Simulator** di `/demo` tetap berjalan di peramban tanpa akses ke staging.
+**S-BRO** adalah platform berbasis web untuk mengelola beberapa perangkat WhatsApp, mengirim pengumuman massal melalui antrean di server, dan menjalankan balasan otomatis chatbot dari satu dasbor terpadu. Repositori ini memuat situs portofolio sekaligus dokumentasi publik S-BRO yang tersedia dalam bahasa Indonesia dan bahasa Inggris dengan pilihan tema terang, gelap, serta mengikuti sistem.
 
-## Menjalankan
+## Latar Belakang Proyek
 
-Gunakan Node.js 22.13+ dan npm. Jalankan perintah berikut dari root repositori.
+Proyek ini berawal dari kebutuhan nyata usaha keluarga yang menggunakan beberapa nomor WhatsApp untuk menghubungi pelanggan. Sebelumnya, pengiriman pengumuman massal masih bergantung pada komputer yang membuka dasbor sehingga layanan sulit dijaga aktif sepanjang hari dan jumlah perangkat yang dapat dihubungkan terbatas.
 
-```sh
-npm ci
-npm run dev
-```
+Dari pengalaman tersebut muncul satu tujuan utama: ketika jam kerja berakhir, operator harus dapat menutup laptop tanpa menghentikan pesan yang masih mengantre, lalu keesokan harinya memeriksa secara jelas pesan mana yang sudah sampai ke pelanggan dan mana yang perlu ditindaklanjuti.
 
-Buka [beranda lokal](http://127.0.0.1:5175/), [simulator](http://127.0.0.1:5175/demo) atau [studi kasus](http://127.0.0.1:5175/case-study). Coba tautan langsung `/demo?topic=hours` dan `/demo?topic=location`.
+## Kemampuan Utama S-BRO
 
-## Dokumentasi proyek
+- **Pengelolaan Multi-Perangkat** — Operator dapat menautkan dan mengelola beberapa nomor WhatsApp secara terpisah melalui pemindaian kode QR dalam satu dasbor.
+- **Pengiriman Massal Berbasis Antrean** — Setelah kampanye disimpan, server melanjutkan pengiriman secara bertahap di latar belakang meski peramban sudah ditutup. Apabila koneksi WhatsApp terputus, sistem menunda kampanye dan melanjutkannya hanya untuk sisa antrean setelah sesi pulih tanpa mengirim ulang pesan yang sudah terkirim.
+- **Penghormatan Pilihan Pelanggan** — Sistem mencatat permintaan berhenti berlangganan dari pesan pribadi pelanggan dan otomatis melewati nomor tersebut pada kampanye massal berikutnya.
+- **Impor Kontak dan Personalisasi Pesan** — Operator dapat mengimpor daftar kontak dari berkas CSV atau Excel dengan pratinjau data terlebih dahulu, lalu menyisipkan informasi khusus tiap pelanggan ke dalam isi pengumuman.
+- **Penyuntingan Templat dan Lampiran** — Pengumuman beserta lampirannya dapat diperbarui langsung pada templat yang sudah ada tanpa membuat salinan ganda, sementara pembatalan suntingan tetap menjaga versi semula agar aman digunakan kembali.
+- **Balasan Otomatis per Perangkat** — Operator dapat mengatur alur chatbot secara khusus untuk masing-masing nomor WhatsApp agar pertanyaan rutin pelanggan, seperti jam buka atau lokasi toko, dijawab secara konsisten.
+- **Pemantauan Hasil per Penerima** — Dasbor memperbarui perkembangan kampanye secara otomatis tanpa mengganggu pekerjaan lain, serta membedakan pesan yang mengantre, dilewati, gagal dikirim, baru diterima server WhatsApp, hingga benar-benar sampai atau dibaca di perangkat pelanggan.
+- **Pembagian Peran dan Pemisahan Data Akun** — Administrator menetapkan hak akses serta batas kuota perangkat setiap akun sehingga setiap tim hanya mengelola perangkat, kontak, templat, kampanye, dan laporan miliknya sendiri.
 
-Buka [cerita usaha keluarga](http://127.0.0.1:5175/project) atau [indeks dokumentasi](http://127.0.0.1:5175/project#docs) dari beranda. Empat tautan langsung tersedia di bawah ilustrasi arsitektur.
+## Peran Pengguna
 
-| Halaman | Contoh yang bisa ditelusuri |
-| --- | --- |
-| [BRD](http://127.0.0.1:5175/project/brd#BR-04) | Mengapa antrean perlu terus diproses setelah operator menutup laptop |
-| [PRD](http://127.0.0.1:5175/project/prd#PR-04) | Cara operator memeriksa hasil saat kembali |
-| [SRS](http://127.0.0.1:5175/project/srs#SR-04) | Aturan pemrosesan dan contoh uji dengan pengirim tiruan |
-| [Diagram](http://127.0.0.1:5175/project/diagrams#D2) | Konteks, komponen, urutan pemrosesan dan status pesan |
+- **Pemilik Usaha** — Menetapkan tujuan pengumuman, kelompok penerima yang sah, dan tindak lanjut apabila terjadi kegagalan pengiriman.
+- **Operator** — Menyiapkan daftar kontak, memilih perangkat pengirim, menjalankan kampanye, mengatur balasan otomatis, serta memantau laporan pengiriman.
+- **Administrator** — Mengelola akun pengguna, mengatur hak akses, menetapkan kuota perangkat, dan memantau operasional seluruh akun.
+- **Pelanggan** — Menerima informasi yang telah disetujui, mengajukan pertanyaan ke nomor usaha, dan bebas berhenti berlangganan kapan saja.
 
-Naskah publik Indonesia dan Inggris ada di `src/projectCopy.js`. Gunakan nomor kebutuhan yang sama di kedua bahasa dan sesuaikan kaitan diagram di `src/Project.jsx` jika cakupan berubah. Isi merupakan ringkasan retrospektif untuk portofolio. Contoh toko bersifat fiktif, ukuran evaluasi masih berupa usulan dan skenario uji belum menyatakan hasil operasional. Hindari menyertakan arsip internal, data pelanggan, klaim ketersediaan atau konfigurasi layanan.
+## Isi Portofolio dan Dokumentasi
 
-## Akun trial bersama
+Situs portofolio ini dirancang agar pembaca dapat memahami masalah bisnis, cara kerja produk, hingga rancangan sistem S-BRO secara runtut:
 
-Di beranda dan simulator, pilih **Live Demo** di atas **Chatbot flows / Alur chatbot** untuk menyalin nama pengguna dan kata sandi, lalu pilih **Try the demo / Coba demo**. Pada layar kecil, kedua menu tersedia di atas panel. Tautan langsung `/?panel=live` membuka panel akun. Saat kembali ke alur chatbot, topik yang dipilih tetap tersedia.
+- **Cerita Proyek** — Kisah lengkap latar belakang usaha keluarga dan alasan perancangan S-BRO.
+- **Simulator Chatbot** — Peragaan interaktif di peramban untuk mencoba cara chatbot menjawab pertanyaan tentang jam buka dan lokasi toko tanpa memerlukan akun WhatsApp dan tanpa mengirim pesan sungguhan.
+- **Demo Langsung** — Tautan menuju lingkungan pengujian [stagingwabot.web.id](https://stagingwabot.web.id/) bagi pengunjung yang ingin melihat antarmuka aplikasi S-BRO secara langsung menggunakan data contoh.
+- **Studi Kasus** — Uraian naratif perjalanan pesan dari antrean hingga laporan pengiriman, termasuk penanganan gangguan koneksi dan batasan hak akses akun.
+- **Dokumentasi Proyek (Disusun Berdasarkan Dokumentasi WA-Bot)**:
+  - **Dokumen Kebutuhan Bisnis (BRD)** — Merumuskan tujuh kebutuhan bisnis (`BR-01` hingga `BR-07`) beserta rencana evaluasinya ([Bahasa Indonesia](src/documents/BRD-id.md) · [English](src/documents/BRD-en.md)).
+  - **Dokumen Kebutuhan Produk (PRD)** — Menguraikan alur kerja pengguna, tujuh kelompok fitur (`PR-01` hingga `PR-07`), dan 21 kriteria penerimaan ([Bahasa Indonesia](src/documents/PRD-id.md) · [English](src/documents/PRD-en.md)).
+  - **Spesifikasi Kebutuhan Perangkat Lunak (SRS)** — Menyajikan empat kebutuhan fungsional utama (`FR-03`, `FR-19`, `FR-12`, dan `FR-25`) lengkap dengan rujukan dan contoh pengujiannya.
+  - **Diagram Sistem** — Empat diagram alur edisi publik yang ditampilkan beserta penjelasannya di bawah ini.
 
-Untuk menampilkan akun di panel Live Demo dan studi kasus, isi kedua variabel di `.env.local` atau di lingkungan build. Tanpa kedua nilai ini, tautan ke staging tetap berfungsi dan panel akun disembunyikan.
+Dokumen **BRD** dan **PRD** dapat dibaca langsung pada situs portofolio, diunduh sebagai berkas Markdown, maupun dicetak dalam format PDF A4.
 
-```dotenv
-VITE_PUBLIC_TRIAL_USER=
-VITE_PUBLIC_TRIAL_PASSWORD=
-```
+## Diagram Sistem
 
-Nilai ini **bersifat publik** dalam JavaScript hasil build. Gunakan hanya akun khusus demonstrasi dengan akses terbatas dan data contoh. Jangan masukkan kredensial pribadi atau administrator. Muat ulang server pengembangan atau buat build baru setelah mengganti akun. Periksa izin akun sebelum menerbitkan situs. Perubahan ini tidak membuat akun di staging.
+Keempat diagram berikut diadaptasi dari dokumen desain sistem WA-Bot dengan penyederhanaan label agar aman ditampilkan secara publik. Dua diagram pertama memetakan peran pengguna beserta pembagian komponen sistem, sedangkan dua diagram berikutnya menguraikan urutan pengiriman di sisi server dan alur kerja operator di dasbor.
 
-## Verifikasi
+### 1. Diagram Konteks (DFD Level 0)
 
-```sh
-npm run lint
-npm run build
-npm test
-npm run preview
-```
+Diagram konteks ini memetakan interaksi antara administrator, pengguna, dasbor web, sistem WA-Bot, dan layanan WhatsApp. Melalui dasbor, administrator mengelola akun serta berkas media, sedangkan pengguna mengelola sesi WhatsApp dan kampanye miliknya. Sebelum menyajikan laporan, WA-Bot memeriksa status akses setiap akun, menjalankan pemeliharaan data secara berkala, lalu meneruskan pesan ke WhatsApp untuk menerima konfirmasi dan pembaruan status pengiriman.
 
-Tes menggunakan Chrome atau Chromium yang terpasang di komputer. Jika Chrome berada di luar lokasi standar Windows, atur variabel lingkungan `CHROME_PATH` ke lokasi berkas eksekusinya. Tes membuka pratinjau lokal sementara dari hasil build dan menutupnya setelah selesai. Gunakan `npm test -- evidence/browser` untuk menyimpan tangkapan layar lokal.
+![Diagram konteks S-BRO (DFD level 0)](src/assets/diagrams/id-1.svg)
 
-Pratinjau manual tersedia di [127.0.0.1:4175](http://127.0.0.1:4175/). Untuk hosting statis, sajikan hanya isi `dist/` dan arahkan rute halaman ke `index.html`. Tes memeriksa tautan dan penyalinan secara lokal tanpa login ke staging. Folder kerja `docs/` dan `evidence/` bersifat lokal dan dikecualikan dari Git.
-# S-Bro-MultiTenantBot
+### 2. Diagram Komponen UML
+
+Antarmuka React meneruskan seluruh permintaan operator ke API Express yang bertugas memvalidasi data, memeriksa hak akses akun, dan menyimpan informasi ke lapisan penyimpanan. Selanjutnya, proses di latar belakang menangani antrean kampanye, percakapan pemanasan antarperangkat, serta pemeliharaan data secara terpisah dari API. Sementara itu, komponen pengelola sesi menjaga koneksi WhatsApp, menyinkronkan kontak, menjalankan alur chatbot berdasarkan pemetaan sesi, dan meneruskan pengiriman pesan melalui sesi yang dipilih operator.
+
+![Diagram komponen UML S-BRO](src/assets/diagrams/id-2.svg)
+
+### 3. Urutan Pengiriman Pesan Massal
+
+Setelah operator mengunggah media opsional dan API menyimpan kampanye beserta antrean penerima ke penyimpanan, pemroses kampanye mulai memeriksa setiap penerima satu per satu. Apabila pelanggan tercatat sudah berhenti berlangganan, sistem langsung melewati nomor tersebut dan menyimpan alasannya. Bagi penerima yang masih berlangganan, pemroses menyesuaikan isi pesan, menerapkan jeda pengiriman, lalu meneruskannya melalui pengelola sesi ke WhatsApp sebelum mencatat hasilnya sebagai terkirim atau gagal. Meski demikian, status “Terkirim” baru menunjukkan respons pengiriman di tingkat server dan belum memastikan bahwa pesan sudah sampai ke perangkat pelanggan.
+
+![Diagram urutan pengiriman pesan massal S-BRO](src/assets/diagrams/id-3.svg)
+
+### 4. Alur Kerja Operator saat Mengirim Pesan Massal
+
+Setelah berhasil masuk dan melewati pemeriksaan akses, operator memilih perangkat pengirim, mengisi nama kampanye, menyusun pesan, serta menentukan daftar penerima. Apabila ditemukan data yang belum valid, sistem meminta operator memperbaikinya terlebih dahulu sebelum memeriksa status langganan dan memasukkan kampanye ke antrean. Begitu kartu kampanye muncul di dasbor dan diperbarui secara otomatis, operator dapat memilih “Lihat Rincian Pengiriman” untuk memantau riwayat tiap penerima pada panel samping sekaligus tetap leluasa membuat kampanye baru selama pengiriman berlangsung.
+
+![Diagram alur kerja operator saat mengirim pesan massal S-BRO](src/assets/diagrams/id-4.svg)
+
+## Batas Edisi Publik
+
+- Contoh toko dan percakapan pada simulator bersifat fiktif dan hanya berjalan secara lokal tanpa terhubung ke layanan WhatsApp.
+- Pengoperasian 24 jam sehari merupakan tujuan rancangan yang bergantung pada ketersediaan server, jaringan, dan koneksi WhatsApp, bukan jaminan waktu aktif tanpa gangguan.
+- Rencana evaluasi dan kriteria penerimaan merupakan rumusan target pengujian; edisi portofolio ini tidak menampilkan data pelanggan nyata, informasi internal, maupun klaim capaian bisnis aktual.
