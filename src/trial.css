@@ -1,0 +1,52 @@
+.trial {
+  width: min(100%, 32rem);
+  margin-block-start: 1.5rem;
+  text-align: left;
+}
+
+.trial-fields {
+  display: grid;
+  grid-template-columns: 45fr 55fr;
+  padding: .7rem 0;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--surface);
+  box-shadow: 0 5px 20px rgb(38 15 82 / 5%);
+}
+.trial-field {
+  display: flex;
+  align-items: center;
+  gap: .125rem;
+  padding-inline: 1.25rem .65rem;
+}
+.trial-field + .trial-field { border-left: 1px solid var(--line); }
+.trial-field > div { margin-right: auto; }
+.trial-field span, .trial p { font-size: .875rem; color: var(--muted); }
+.trial-field strong {
+  display: block;
+  user-select: all;
+  font-size: 1rem;
+  font-weight: 650;
+  letter-spacing: 0;
+}
+.trial-field button { width: 2.8rem; flex: none; border-radius: .6rem; }
+.trial-field .trial-eye { color: var(--body); }
+.trial-field button:hover { background: var(--soft); color: var(--brand); }
+.portfolio .trial p {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  margin-top: .6rem;
+  text-align: center;
+  text-wrap: pretty;
+}
+
+@container (max-width: 42rem) {
+  .trial { margin-block-start: .85rem; width: min(100%, 23rem); }
+  .trial-fields { grid-template-columns: minmax(0, 1fr); padding: 0 1rem; }
+  .trial-field { padding: .55rem 0; flex-wrap: wrap; }
+  .trial-field + .trial-field { border-left: 0; border-top: 1px solid var(--line); }
+  .trial-field > div { flex: 1 1 8.5rem; }
+
+}
