@@ -1,3 +1,11 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="src/assets/logo-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="src/assets/logo-ruby-light.svg" />
+    <img alt="S-BRO" src="src/assets/logo-ruby-light.svg" width="220" />
+  </picture>
+</p>
+
 # S-BRO — Portofolio & Dokumentasi Proyek
 
 **S-BRO** adalah platform berbasis web untuk mengelola beberapa perangkat WhatsApp, mengirim pengumuman massal melalui antrean di server, dan menjalankan balasan otomatis chatbot dari satu dasbor terpadu. Repositori ini memuat situs portofolio sekaligus dokumentasi publik S-BRO yang tersedia dalam bahasa Indonesia dan bahasa Inggris dengan pilihan tema terang, gelap, serta mengikuti sistem.
