@@ -16,16 +16,39 @@ Proyek ini berawal dari kebutuhan nyata usaha keluarga yang menggunakan beberapa
 
 Dari pengalaman tersebut muncul satu tujuan utama: ketika jam kerja berakhir, operator harus dapat menutup laptop tanpa menghentikan pesan yang masih mengantre, lalu keesokan harinya memeriksa secara jelas pesan mana yang sudah sampai ke pelanggan dan mana yang perlu ditindaklanjuti.
 
-## Kemampuan Utama S-BRO
+## Fitur Utama S-BRO
 
-- **Pengelolaan Multi-Perangkat** — Operator dapat menautkan dan mengelola beberapa nomor WhatsApp secara terpisah melalui pemindaian kode QR dalam satu dasbor.
-- **Pengiriman Massal Berbasis Antrean** — Setelah kampanye disimpan, server melanjutkan pengiriman secara bertahap di latar belakang meski peramban sudah ditutup. Apabila koneksi WhatsApp terputus, sistem menunda kampanye dan melanjutkannya hanya untuk sisa antrean setelah sesi pulih tanpa mengirim ulang pesan yang sudah terkirim.
-- **Penghormatan Pilihan Pelanggan** — Sistem mencatat permintaan berhenti berlangganan dari pesan pribadi pelanggan dan otomatis melewati nomor tersebut pada kampanye massal berikutnya.
-- **Impor Kontak dan Personalisasi Pesan** — Operator dapat mengimpor daftar kontak dari berkas CSV atau Excel dengan pratinjau data terlebih dahulu, lalu menyisipkan informasi khusus tiap pelanggan ke dalam isi pengumuman.
-- **Penyuntingan Templat dan Lampiran** — Pengumuman beserta lampirannya dapat diperbarui langsung pada templat yang sudah ada tanpa membuat salinan ganda, sementara pembatalan suntingan tetap menjaga versi semula agar aman digunakan kembali.
-- **Balasan Otomatis per Perangkat** — Operator dapat mengatur alur chatbot secara khusus untuk masing-masing nomor WhatsApp agar pertanyaan rutin pelanggan, seperti jam buka atau lokasi toko, dijawab secara konsisten.
-- **Pemantauan Hasil per Penerima** — Dasbor memperbarui perkembangan kampanye secara otomatis tanpa mengganggu pekerjaan lain, serta membedakan pesan yang mengantre, dilewati, gagal dikirim, baru diterima server WhatsApp, hingga benar-benar sampai atau dibaca di perangkat pelanggan.
-- **Pembagian Peran dan Pemisahan Data Akun** — Administrator menetapkan hak akses serta batas kuota perangkat setiap akun sehingga setiap tim hanya mengelola perangkat, kontak, templat, kampanye, dan laporan miliknya sendiri.
+### Pengelolaan Perangkat dan Koneksi
+
+- **Pengelolaan Multi-Perangkat** — Mengelola beberapa akun WhatsApp secara bersamaan dan terpisah melalui satu antarmuka dasbor.
+- **Pemulihan Sesi Otomatis dan Manual** — Memantau perangkat yang terputus secara berkala dan memulihkannya otomatis dengan pembatasan percobaan serta notifikasi gangguan, dilengkapi tombol pemulihan manual di dasbor tanpa menghapus akun yang sudah tertaut.
+- **Generator Kode QR Transparan** — Membuat kode QR kustom dengan latar belakang transparan penuh hingga bagian sudut dan sela-sela pola, dengan pilihan gaya agar tetap mudah dipindai.
+
+### Pengiriman Pesan, Kontak, dan Kampanye
+
+- **Pengiriman Pesan Massal Berbasis Antrean** — Mengirim pengumuman ke banyak penerima secara bertahap di server meski peramban ditutup, dilengkapi jeda acak untuk menjaga keamanan akun, personalisasi isi pesan berdasarkan data tiap penerima, serta variasi kalimat otomatis. Apabila koneksi terputus, sistem menunda kampanye dan melanjutkan sisa antrean setelah sesi pulih tanpa mengirim ulang pesan yang sudah terkirim.
+- **Impor Kontak Excel dan CSV** — Mengunggah daftar kontak dari berkas Excel (lembar utama) maupun CSV langsung ke grup kontak, lengkap dengan pratinjau kolom dan baris sebelum disimpan serta penyimpanan kolom tambahan untuk personalisasi pesan.
+- **Pesan Tunggal dan Jajak Pendapat** — Mengirim pesan individual secara cepat dengan dukungan lampiran media maupun pembuatan jajak pendapat.
+- **Pengelolaan Templat Pesan** — Membuat, mencari, menyalin, menyunting, dan menghapus templat pesan untuk berbagai jenis konten (teks, gambar, video, audio, dokumen, kontak, dan jajak pendapat) sambil mempertahankan lampiran lama apabila penyuntingan dibatalkan.
+- **Pengelolaan Unggahan Media** — Mengunggah gambar, video, audio, dan dokumen secara aman langsung dari dasbor dengan batas ukuran terkelola dan akses unduh maupun hapus khusus pemilik akun.
+- **Ekstraksi Anggota Grup** — Mengambil daftar anggota grup WhatsApp ke dalam berkas daftar kontak terstruktur dengan pencocokan identitas nomor agar penargetan kampanye lebih rapi.
+- **Pemanasan Akun Otomatis** — Menjalankan simulasi percakapan dua arah secara berkala antarperangkat internal guna membangun reputasi pengirim dan menekan risiko pemblokiran nomor.
+- **Persetujuan dan Berhenti Berlangganan** — Mencatat permintaan berhenti berlangganan secara otomatis ketika penerima membalas dengan kata kunci berhenti, lalu melewati nomor tersebut pada kampanye massal berikutnya.
+- **Pemantauan Hasil per Penerima** — Memperbarui perkembangan kampanye secara otomatis tanpa mengganggu pekerjaan lain, serta membedakan pesan yang mengantre, dilewati, gagal dikirim, baru diterima server WhatsApp, hingga benar-benar sampai atau dibaca di perangkat pelanggan.
+
+### Chatbot dan Balasan Otomatis
+
+- **Alur Chatbot Visual** — Menyusun balasan otomatis interaktif secara visual dengan dukungan teks, gambar, video, audio, dokumen, serta templat respons. Setiap alur dipetakan langsung ke perangkat tujuan sehingga pencocokan pesan masuk berlangsung cepat dan tepat sasaran.
+- **Integrasi Chatbot AI** — Menghubungkan penyedia layanan AI dengan pengaturan mode fleksibel pada tiap perangkat, baik nonaktif, hanya alur terstruktur, hanya AI, maupun gabungan keduanya.
+- **Peringatan Gangguan Chatbot AI** — Mendeteksi kendala layanan atau kehabisan kuota penyedia AI, mencatatnya di sistem, serta menampilkan notifikasi peringatan di dasbor hingga layanan kembali normal.
+
+### Keamanan, Multi-Akun, dan Operasional
+
+- **Pembagian Peran dan Pemisahan Data Akun** — Membedakan kewenangan administrator dan pengguna biasa dengan pencabutan sesi masuk serta pemisahan penuh atas perangkat, kontak, kampanye, templat, alur chatbot, dan laporan milik masing-masing akun.
+- **Pengaturan Paket dan Kuota Penggunaan** — Memungkinkan administrator mengatur paket langganan dan batas penggunaan (jumlah perangkat, kampanye bulanan, alur chatbot, unggahan media, pesan tunggal, dan pemanasan akun) secara konsisten, termasuk menjaga batas kuota perangkat tetap akurat saat beberapa permintaan masuk bersamaan.
+- **Pemantauan Operasional Khusus Administrator** — Membatasi halaman pemantauan seluruh sistem hanya bagi administrator agar pengguna biasa tetap fokus pada perangkat dan data miliknya sendiri.
+- **Riwayat Aktivitas Penting** — Mencatat tindakan penting pada akun, perangkat, kampanye, templat, alur chatbot, dan pengaturan; administrator dapat meninjau riwayat secara menyeluruh, sedangkan pengguna hanya melihat aktivitas miliknya.
+- **Keamanan Akses dan Pemeliharaan Data Otomatis** — Melindungi seluruh akses dasbor dengan pengamanan berlapis serta penyembunyian informasi sensitif pada catatan sistem, disertai pembersihan berkala terhadap riwayat pengiriman, berkas ekspor, dan cadangan lama agar penyimpanan tetap ringkas.
 
 ## Peran Pengguna
 
