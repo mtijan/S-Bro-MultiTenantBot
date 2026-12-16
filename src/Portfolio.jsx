@@ -246,13 +246,6 @@ function PublicSite() {
         <span>{t.by}</span>
         <Link to="/project#docs">{t.docs}</Link>
         <GitHub />
-        <label>{t.theme}
-          <select value={theme} onChange={e => setTheme(e.target.value)}>
-            <option value="system">{t.system}</option>
-            <option value="light">{t.light}</option>
-            <option value="dark">{t.dark}</option>
-          </select>
-        </label>
         <a href="#top">{t.top} <ArrowUp /></a>
       </footer>
     </div>

@@ -178,7 +178,7 @@ try {
   await wait('.answer')
   assert.match(await text('.answer'), /Jl. Melati/)
   await theme('light')
-  await page.select('select', 'system')
+  await click('.scheme')
   await theme('dark')
   await click('.reset')
   await wait('.no-reply')
@@ -335,7 +335,8 @@ try {
     for (const mode of ['dark', 'light']) {
       await open('/')
       await wait('.hero')
-      await page.select('select', mode)
+      if (await page.$eval('.portfolio', el => el.dataset.theme) !== mode) await click('.scheme')
+      await theme(mode)
       for (const path of ['/', '/demo', '/demo?topic=hours', '/demo?topic=location', ...projectPaths, '/case-study']) {
         await open(path)
         await theme(mode)

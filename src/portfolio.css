@@ -61,9 +61,8 @@ body { margin: 0; }
 .portfolio [id] { scroll-margin-top: 1.5rem; }
 .portfolio :focus-visible { outline: 3px solid var(--link); outline-offset: 4px; }
 .portfolio [tabindex="-1"]:focus-visible { outline-offset: -3px; }
-.portfolio button, .portfolio select { font: inherit; letter-spacing: inherit; cursor: pointer; }
-.portfolio button { background: none; padding: 0; border: 0; }
-.portfolio :is(button, a, select) {
+.portfolio button { font: inherit; letter-spacing: inherit; cursor: pointer; background: none; padding: 0; border: 0; }
+.portfolio :is(button, a) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -88,7 +87,7 @@ body { margin: 0; }
 }
 .portfolio .skip:focus { transform: none; }
 .portfolio :is(header, main, footer) { width: var(--container); margin-inline: auto; }
-.portfolio header, .portfolio nav, .preferences, .portfolio footer, .portfolio footer label, .actions {
+.portfolio header, .portfolio nav, .preferences, .portfolio footer, .actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -104,7 +103,7 @@ body { margin: 0; }
 .portfolio nav [aria-current] { color: var(--brand); box-shadow: 0 3px var(--brand); }
 .preferences { gap: 1rem; }
 .portfolio .scheme { background: var(--soft); border-radius: 50%; width: 3rem; height: 3rem; color: var(--text); }
-.portfolio .language, .portfolio select {
+.portfolio .language {
   padding: .55rem .85rem;
   color: var(--muted);
   border: 1px solid var(--edge);
@@ -344,8 +343,6 @@ body { margin: 0; }
   color: var(--body);
   border-top: 1px solid var(--line);
 }
-.portfolio footer label { gap: .75rem; }
-.portfolio footer select { margin: 0; }
 .portfolio footer > span { margin-right: auto; }
 .demo { padding-block: 4rem; }
 .demo h1 { font-size: clamp(1.9rem, 4vw, 3.375rem); }
@@ -402,10 +399,9 @@ body { margin: 0; }
   .portfolio .demo .intro { margin-block: 1rem 1.75rem; }
   .demo > a { margin-top: 1.5rem; }
   .portfolio footer { font-size: .9375rem; }
-  .portfolio footer label { order: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .portfolio :is(button, a, select, .stack-plane-inner, .stack-callout) { transition: none; }
+  .portfolio :is(button, a, .stack-plane-inner, .stack-callout) { transition: none; }
   .stack-svg.has-active .stack-plane-inner,
   .stack-svg.has-active .stack-plane.is-active .stack-plane-inner,
   .arch-layers.has-active button.is-active,
