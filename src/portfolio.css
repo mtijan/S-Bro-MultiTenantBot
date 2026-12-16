@@ -180,14 +180,29 @@ body { margin: 0; }
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.25rem;
 }
-.arch-layers li {
+.arch-layers li { display: flex; }
+.arch-layers button {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: .875rem;
   padding: 1.5rem;
+  width: 100%;
   display: flex;
   flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  text-align: left;
   gap: .75rem;
+  color: var(--text);
+  font-weight: 400;
+  transition: transform .28s cubic-bezier(.22, 1, .36, 1), border-color .25s, opacity .25s, box-shadow .28s;
+}
+.arch-layers.has-active button { opacity: .55; }
+.arch-layers.has-active button.is-active {
+  opacity: 1;
+  border-color: var(--brand);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px -16px color-mix(in srgb, var(--brand) 55%, transparent);
 }
 .arch-layer-head {
   display: flex;
@@ -229,7 +244,35 @@ body { margin: 0; }
   position: relative;
   isolation: isolate;
 }
-.layers img { width: 100%; }
+.layers .stack-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.stack-plane { cursor: pointer; }
+.stack-plane-inner {
+  transition: transform .36s cubic-bezier(.22, 1, .36, 1), opacity .3s ease, filter .3s ease;
+}
+.stack-callout {
+  color: var(--text);
+  transition: color .25s ease, opacity .25s ease, transform .36s cubic-bezier(.22, 1, .36, 1);
+}
+.stack-svg.has-active .stack-plane-inner {
+  opacity: .32;
+  filter: saturate(.6);
+  transform: translateY(3px);
+}
+.stack-svg.has-active .stack-callout { opacity: .28; }
+.stack-svg.has-active .stack-plane.is-active .stack-plane-inner {
+  opacity: 1;
+  filter: brightness(1.14) saturate(1.15);
+  transform: translateY(-10px);
+}
+.stack-svg.has-active .stack-callout.is-active {
+  opacity: 1;
+  color: var(--brand);
+}
 /* Both SVGs end their label lines at y = 79, 200 and 321 in a 488px viewBox. */
 .layers figcaption {
   display: grid;
@@ -240,7 +283,24 @@ body { margin: 0; }
   font-weight: 600;
   font-size: clamp(.9375rem, 1.45vw, 1.25rem);
 }
-.layers span { display: flex; align-items: center; }
+.layers figcaption button {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: left;
+  width: 100%;
+  min-height: 2.5rem;
+  color: var(--text);
+  font-weight: 600;
+  font-size: inherit;
+  transition: color .25s ease, opacity .25s ease, transform .28s cubic-bezier(.22, 1, .36, 1);
+}
+.layers.has-active figcaption button { opacity: .42; }
+.layers.has-active figcaption button.is-active {
+  opacity: 1;
+  color: var(--brand);
+  transform: translateX(4px);
+}
 .layers::before {
   content: "";
   position: absolute;
@@ -328,7 +388,7 @@ body { margin: 0; }
   .preview::before { background-image: var(--wave-small); top: -4.25rem; bottom: -3rem; }
   .architecture { gap: 1.5rem; }
   .architecture a { font-size: 1rem; }
-  .arch-layers li { padding: 1.15rem; }
+  .arch-layers button { padding: 1.15rem; }
   .portfolio .technologies { grid-template-columns: 1fr; }
   .layers { grid-template-columns: minmax(0, 2fr) minmax(6rem, 1fr); }
   .layers figcaption { font-size: .9rem; }
@@ -345,7 +405,11 @@ body { margin: 0; }
   .portfolio footer label { order: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .portfolio :is(button, a, select) { transition: none; }
+  .portfolio :is(button, a, select, .stack-plane-inner, .stack-callout) { transition: none; }
+  .stack-svg.has-active .stack-plane-inner,
+  .stack-svg.has-active .stack-plane.is-active .stack-plane-inner,
+  .arch-layers.has-active button.is-active,
+  .layers.has-active figcaption button.is-active { transform: none; }
 }
 @media (forced-colors: active) {
   .portfolio button, .portfolio .primary { border: 1px solid ButtonText; }

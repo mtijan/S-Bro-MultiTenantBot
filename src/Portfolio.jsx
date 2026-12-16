@@ -7,10 +7,9 @@ import { ProjectIntro, ProjectReader, ProjectStory } from './Project'
 import Simulator from './Simulator'
 import DemoLink from './DemoLink'
 import TrialAccount from './TrialAccount'
+import ArchitectureStack from './ArchitectureStack'
 import lightLogo from './assets/logo-light.svg'
 import darkLogo from './assets/logo-dark.svg'
-import lightStack from './assets/stack-light.svg'
-import darkStack from './assets/stack-dark.svg'
 import './portfolio.css'
 import './simulator.css'
 import './project.css'
@@ -41,7 +40,27 @@ function GitHub() {
   return <a href="https://github.com/mtijan">GitHub <ArrowUpRight aria-hidden="true" /></a>
 }
 
+const STACK_LABELS = {
+  '01': 'React UI',
+  '02': 'Express API + SQLite',
+  '03': 'Sessions & Workers',
+}
+
 function Architecture({ t, dark }) {
+  const [hovered, setHovered] = useState(null)
+  const [pinned, setPinned] = useState(null)
+  const active = hovered || pinned
+  const toggle = layer => setPinned(current => (current === layer ? null : layer))
+  const bindLayer = layer => ({
+    className: active === layer ? 'is-active' : undefined,
+    'aria-pressed': pinned === layer,
+    onMouseEnter: () => setHovered(layer),
+    onMouseLeave: () => setHovered(null),
+    onFocus: () => setHovered(layer),
+    onBlur: () => setHovered(null),
+    onClick: () => toggle(layer),
+  })
+
   const technologies = [
     ['Frontend', 'React + Vite', t.techRoles.frontend],
     ['Backend', 'Node.js + Express', t.techRoles.backend],
@@ -59,20 +78,28 @@ function Architecture({ t, dark }) {
             <Link to="/project/diagrams#D2">{t.viewDiagram} <ArrowRight aria-hidden="true" /></Link>
           </div>
         </div>
-        <figure className="layers" aria-label={t.architecture}>
-          <img src={dark ? darkStack : lightStack} width="440" height="488" alt="" />
-          <figcaption><span>React UI</span><span>Express API + SQLite</span><span>Sessions &amp; Workers</span></figcaption>
+        <figure className={active ? 'layers has-active' : 'layers'} aria-label={t.architecture}>
+          <ArchitectureStack dark={dark} active={active} onHover={setHovered} onToggle={toggle} />
+          <figcaption>
+            {t.archLayers.map(([step]) => (
+              <button key={step} type="button" {...bindLayer(step)}>
+                {STACK_LABELS[step]}
+              </button>
+            ))}
+          </figcaption>
         </figure>
       </section>
-      <ol className="arch-layers" aria-label={t.architecture}>
+      <ol className={active ? 'arch-layers has-active' : 'arch-layers'} aria-label={t.architecture}>
         {t.archLayers.map(([step, title, stack, description]) => (
           <li key={step}>
-            <div className="arch-layer-head">
-              <span className="arch-step">{step}</span>
-              <span className="arch-stack">{stack}</span>
-            </div>
-            <h3>{title}</h3>
-            <p>{description}</p>
+            <button type="button" {...bindLayer(step)}>
+              <span className="arch-layer-head">
+                <span className="arch-step">{step}</span>
+                <span className="arch-stack">{stack}</span>
+              </span>
+              <h3>{title}</h3>
+              <p>{description}</p>
+            </button>
           </li>
         ))}
       </ol>
